@@ -1,56 +1,30 @@
 # Firebase Authentication Testing with Postman
 
-## 📱 Project Overview
+## Overview
 
-Project ini bertujuan untuk melakukan pengujian proses autentikasi menggunakan **Firebase Authentication** melalui **REST API** dengan bantuan **Postman** sebelum diimplementasikan pada aplikasi mobile.
+Dokumen ini menjelaskan langkah-langkah pengujian **Firebase Authentication** menggunakan **Postman** melalui Firebase Identity Toolkit REST API.
+Pengujian dilakukan untuk memahami alur autentikasi sebelum diimplementasikan pada aplikasi mobile.
 
-Pengujian ini dilakukan untuk memastikan bahwa proses autentikasi seperti **registrasi pengguna, verifikasi email, login, serta penggunaan token autentikasi** dapat berjalan dengan baik.
+Pengujian yang dilakukan meliputi:
 
----
-
-## 🛠 Technologies Used
-
-* **Firebase Authentication**
-* **Firebase Identity Toolkit REST API**
-* **Postman**
-* **Backend API**
-* **Flutter** (untuk implementasi aplikasi mobile)
+* Registrasi pengguna
+* Pengiriman email verifikasi
+* Pengecekan status verifikasi email
+* Login pengguna
+* Penggunaan ID Token untuk autentikasi
 
 ---
 
-## 🎯 Objectives
-
-Tujuan dari pengujian ini adalah:
-
-1. Memastikan proses **registrasi pengguna** berjalan dengan benar.
-2. Memastikan sistem dapat **mengirim email verifikasi** kepada pengguna.
-3. Memastikan pengguna dapat **login setelah email terverifikasi**.
-4. Memastikan **ID Token Firebase** dapat digunakan untuk mengakses endpoint backend yang membutuhkan autentikasi.
-
----
-
-## 🔄 Authentication Flow
-
-Alur proses autentikasi pada sistem ini adalah sebagai berikut:
-
-1. User melakukan **registrasi akun** menggunakan Firebase Authentication API.
-2. Firebase mengirimkan **email verification** kepada pengguna.
-3. User melakukan **verifikasi email** melalui link yang dikirimkan.
-4. User melakukan **login** menggunakan email dan password.
-5. Firebase mengembalikan **ID Token**.
-6. Token digunakan untuk mengakses **endpoint backend yang dilindungi**.
-
----
-
-## 🧪 API Testing using Postman
-
-### 1️⃣ Register User
+# Step 1 — Register User
 
 Endpoint
 
 POST https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=API_KEY
 
-Request Body
+Method
+POST
+
+Body (JSON)
 
 ```json
 {
@@ -60,21 +34,28 @@ Request Body
 }
 ```
 
-Response yang diterima antara lain:
+Response yang didapatkan antara lain:
 
 * idToken
 * refreshToken
 * localId
 
+Screenshot hasil request:
+
+<img width="1440" height="900" alt="Register Response" src="https://github.com/user-attachments/assets/75e77085-2444-41da-ae96-64c207779f55"/>
+
 ---
 
-### 2️⃣ Send Email Verification
+# Step 2 — Send Email Verification
 
 Endpoint
 
 POST https://identitytoolkit.googleapis.com/v1/accounts:sendOobCode
 
-Request Body
+Method
+POST
+
+Body (JSON)
 
 ```json
 {
@@ -83,31 +64,49 @@ Request Body
 }
 ```
 
-Firebase akan mengirimkan email verifikasi kepada pengguna.
+Firebase akan mengirimkan email verifikasi ke alamat email yang digunakan saat registrasi.
+
+Screenshot pengiriman email verification:
+
+<img width="1440" height="900" alt="Email Verification" src="https://github.com/user-attachments/assets/7854174f-9772-42d5-b415-a1cb56cd0c31"/>
+
+<img width="1440" height="900" alt="Email Verification 2" src="https://github.com/user-attachments/assets/dec56056-4a33-43ae-a506-e1427075a846"/>
 
 ---
 
-### 3️⃣ Check Email Verification Status
+# Step 3 — Check Email Verification Status
 
 Endpoint
 
 POST https://identitytoolkit.googleapis.com/v1/accounts:lookup
 
-Response penting
+Method
+POST
+
+Response penting yang diperiksa:
 
 ```
 emailVerified: true / false
 ```
 
+Jika nilai **true**, maka email sudah berhasil diverifikasi.
+
+Screenshot hasil pengecekan:
+
+<img width="1440" height="900" alt="Check Email Verification" src="https://github.com/user-attachments/assets/ef6df273-20da-4f99-a9e5-b2c0f657bd38"/>
+
 ---
 
-### 4️⃣ Login User
+# Step 4 — Login User
 
 Endpoint
 
 POST https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword
 
-Request Body
+Method
+POST
+
+Body (JSON)
 
 ```json
 {
@@ -117,39 +116,28 @@ Request Body
 }
 ```
 
-Jika berhasil, Firebase akan mengembalikan **ID Token** yang digunakan untuk autentikasi.
+Jika login berhasil, Firebase akan mengembalikan **ID Token** yang nantinya digunakan untuk autentikasi ke backend.
+
+Screenshot hasil login:
+
+<img width="1440" height="900" alt="Login Response" src="https://github.com/user-attachments/assets/e5c97874-4483-40a9-af78-cbf8fa3bb83f"/>
 
 ---
 
-### 5️⃣ Access Protected Backend Endpoint
+# Authentication Flow Summary
 
-Header Authorization
+Berikut alur autentikasi yang terjadi:
 
-```
-Authorization: Bearer <ID_TOKEN>
-```
-
-Jika token valid maka request akan berhasil dan user dapat mengakses endpoint backend.
-
----
-
-## 📷 Testing Screenshots
-
-Tambahkan beberapa screenshot hasil pengujian dari Postman, seperti:
-
-* Register Success Response
-* Email Verification Request
-* Login Success Response
-* Access Protected Endpoint
+1. User melakukan registrasi akun.
+2. Firebase membuat akun pengguna.
+3. Firebase mengirim email verifikasi.
+4. User melakukan verifikasi email.
+5. User melakukan login.
+6. Firebase memberikan **ID Token** yang dapat digunakan untuk autentikasi ke backend API.
 
 ---
 
-## ✅ Testing Result
+# Conclusion
 
-Berdasarkan pengujian yang dilakukan menggunakan Postman, seluruh endpoint authentication Firebase dapat berjalan dengan baik. Proses registrasi, verifikasi email, login, serta penggunaan token autentikasi berhasil dilakukan tanpa kendala.
-
----
-
-## 📌 Conclusion
-
-Pengujian menggunakan Postman membantu memastikan bahwa sistem autentikasi Firebase berjalan dengan baik sebelum diintegrasikan ke dalam aplikasi mobile. Dengan melakukan pengujian API terlebih dahulu, proses debugging menjadi lebih mudah dan risiko kesalahan pada aplikasi dapat diminimalkan.
+Dari hasil pengujian menggunakan Postman, seluruh proses autentikasi Firebase dapat berjalan dengan baik.
+Proses registrasi, verifikasi email, serta login berhasil dilakukan dan menghasilkan **ID Token** yang dapat digunakan untuk proses autentikasi pada aplikasi mobile.
